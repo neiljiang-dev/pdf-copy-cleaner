@@ -1,14 +1,57 @@
-# PDF Copy Cleaner · 整理 PDF 文字
+# Fix copied PDF text in Apple Preview · 修复苹果“预览”拷贝 PDF 的断行问题
 
-Copy text from a PDF, paste it without the broken lines. Paragraphs, bullets and numbered lists stay. Works with English and Chinese, on Mac, iPhone and iPad. Everything runs on your device.
+**For Preview on macOS, iOS and iPadOS.**
 
-从 PDF 拷贝文字，粘贴时不再到处断行。段落、圆点和编号都会保留。支持中文和英文，可用于 Mac、iPhone 和 iPad，全部在本机处理。
+## The problem
 
-| Copied 拷贝到的 | Pasted 粘贴出来的 |
+When you copy text from a PDF in Apple's Preview app, every line on the page can end in a line break. Paste it into Notes, Word or a chat, and one paragraph falls apart into many short lines. Bullets and numbered lists break in the middle too. You then have to join the lines by hand.
+
+This project joins those lines for you and keeps real paragraphs, bullets and numbered lists. It works with English and Chinese, and your text stays on your device.
+
+**You copy this in Preview:**
+
+```text
+• Phones may stay on, but please switch them to
+silent before the talk begins.
+```
+
+**You paste this:**
+
+```text
+• Phones may stay on, but please switch them to silent before the talk begins.
+```
+
+| System | How it works in Preview |
 |---|---|
-| `• Phones may stay on, but please switch them to`<br>`silent before the talk begins.` | `• Phones may stay on, but please switch them to silent before the talk begins.` |
+| macOS | Copy, then paste. Nothing else to do. |
+| iOS and iPadOS 27 | Copy, go to the Home Screen, wait for the message, then paste. |
+| Older iOS and iPadOS | Copy, run the shortcut by hand, then paste. |
 
-## iPhone and iPad
+## 这个项目解决什么问题
+
+在苹果的“预览”（Preview）里拷贝 PDF 文字时，页面上每一行的末尾都可能带着一个换行。粘贴到备忘录、Word 或聊天窗口里，一段话就断成很多短行，圆点和编号列表也会从中间断开，只能自己一行一行接回去。
+
+这个项目会自动把断开的行接好，保留真正的段落、圆点和编号。支持中文和英文，文字只在你的设备上处理。
+
+| 系统 | 在“预览”里怎么用 |
+|---|---|
+| macOS | 拷贝，直接粘贴，不用做别的 |
+| iOS 和 iPadOS 27 | 拷贝，回到主屏幕，看到提示后粘贴 |
+| 更早的 iOS 和 iPadOS | 拷贝，手动点一下快捷指令，再粘贴 |
+
+## Install on Mac
+
+```bash
+bash mac/install_preview_unwrap.sh
+```
+
+Only text copied while Preview is in front is changed. To remove it:
+
+```bash
+bash mac/install_preview_unwrap.sh off
+```
+
+## Install on iPhone and iPad
 
 Needs iOS / iPadOS 27 to run automatically.
 
@@ -22,19 +65,7 @@ On older systems use `ios/PDF-Copy-Cleaner-manual.shortcut`, which you always ru
 
 If the file cannot be imported, build a small version yourself with these six actions: Get Clipboard → URL Encode → URL (paste `ios/manual-url.txt`, then add *URL Encoded Text* at the very end) → Make Markdown from Rich Text → URL Encode (set to **Decode**) → Copy to Clipboard.
 
-## Mac
-
-```bash
-bash mac/install_preview_unwrap.sh
-```
-
-Only text copied while Preview is in front is changed. To remove it:
-
-```bash
-bash mac/install_preview_unwrap.sh off
-```
-
-## 中文说明
+## 中文安装说明
 
 **iPhone 和 iPad**（自动整理需要系统 27）
 
